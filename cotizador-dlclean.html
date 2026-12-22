@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Cotización rápida | DL Clean</title>
+<title>Cotización | DL Clean</title>
 <style>
   :root { color-scheme: light; font: 16px/1.45 system-ui,sans-serif; color: #171b35; background: #f6f6f1; --ink: #171b35; --line: #dfe0d8; --accent: #d7e9b5; --muted: #52576a; }
   *, *::before, *::after { box-sizing: border-box; }
@@ -41,37 +41,53 @@
   .primary { background: var(--accent); border-color: var(--accent); }
   .primary:hover { background: #c6dca0; }
   .add { margin-block: 10px 16px; }
-  .preview h2 { margin: 0 0 8px; letter-spacing: -.02em; }
-  .paper-head { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+  .preview h2 { margin: 0; letter-spacing: -.025em; }
+  .paper-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .paper-brand { display: flex; align-items: center; gap: 9px; }
+  .paper-brand img { display: block; width: clamp(34px, 7vw, 52px); height: auto; flex: none; }
+  .paper-name { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -.025em; }
+  .paper-title { text-align: right; }
   .paper-head .hint { margin: 2px 0 0; }
   .date { white-space: nowrap; font-size: .77rem; color: var(--muted); }
   .paper-meta { margin: 10px 0 0; font-size: .86rem; overflow-wrap: anywhere; }
+  .paper th { background: #f2f3ed; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 12px; }
   th,td { padding: 8px 3px; border-bottom: 1px solid var(--line); text-align: right; font-size: .8rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
   th:first-child,td:first-child { text-align: left; width: 40%; padding-left: 0; }
   th:nth-child(2) { width: 14%; }
   td:last-child,th:last-child { padding-right: 0; }
-  .total { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0; font-weight: 800; }
+  .total { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding-block: 9px; border-bottom: 1px solid var(--ink); font-weight: 800; }
   .notes { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .86rem; }
   .notes p { margin: 5px 0 0; }
-  .paper-foot { color: var(--muted); font-size: .76rem; margin: 16px 0 0; }
+  .paper-foot { color: var(--muted); font-size: .76rem; margin: 17px 0 0; padding-top: 9px; border-top: 1px solid var(--line); }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 12px 0; }
   .status { color: var(--muted); font-size: .8rem; margin: 7px 0 0; }
   #manual-copy { margin-top: 9px; }
   @media (min-width: 780px) { main { grid-template-columns: 1.2fr 1fr; align-items: start; gap: 18px; } .preview { position: sticky; top: 12px; } }
   @media print {
-    @page { margin: 13mm; }
+    @page {
+      margin: 13mm;
+      @top-left { content: ""; }
+      @top-center { content: ""; }
+      @top-right { content: ""; }
+      @bottom-left { content: ""; }
+      @bottom-center { content: ""; }
+      @bottom-right { content: ""; }
+    }
     :root { background: white; }
     .app-header,.editor,.screen-only { display: none !important; }
     main.wrap { display: block; width: 100%; margin: 0; padding: 0; }
     .paper { border: 0; padding: 0; }
+    .paper-brand img { width: 52px; }
+    .paper-head { break-after: avoid; }
+    .total { break-inside: avoid; }
     .preview { position: static; }
     tr,.notes { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
-<header class="app-header"><div class="wrap"><p>DL Clean</p><h1>Cotización rápida</h1></div></header>
+<header class="app-header"><div class="wrap"><p>DL Clean</p><h1>Cotización</h1></div></header>
 <main class="wrap">
   <form id="editor" class="editor" autocomplete="off">
     <h2>Datos del cliente</h2>
@@ -87,7 +103,13 @@
   </form>
   <section class="preview" aria-labelledby="paper-title">
     <div class="paper">
-      <div class="paper-head"><div><h2 id="paper-title">Cotización · DL Clean</h2><p class="hint">Limpieza de tapicería a domicilio</p></div><time class="date" id="date"></time></div>
+      <div class="paper-head">
+        <div class="paper-brand">
+          <img src="data:image/webp;base64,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" width="52" height="52" alt="">
+          <div><p class="paper-name">DL Clean</p><p class="hint">Limpieza de tapicería a domicilio</p></div>
+        </div>
+        <div class="paper-title"><h2 id="paper-title">Cotización</h2><time class="date" id="date"></time></div>
+      </div>
       <p class="paper-meta" id="paper-meta" hidden></p>
       <table>
         <thead><tr><th scope="col">Servicio</th><th scope="col">Cant.</th><th scope="col">Unitario</th><th scope="col">Importe</th></tr></thead>
