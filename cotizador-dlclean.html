@@ -152,7 +152,11 @@
       <p class="total"><span>Total USD</span><output id="total" aria-live="polite">—</output></p>
       <div class="paper-bottom">
         <div class="terms" id="paper-terms" hidden>
-          <div id="paper-payment" hidden><h3>Forma de pago</h3><p id="paper-payment-text"></p></div>
+          <div id="paper-payment" hidden>
+            <h3>Forma de pago</h3>
+            <p id="paper-payment-text"></p>
+            <p id="paper-yappy" hidden></p>
+          </div>
           <div id="paper-notes" hidden><h3>Observaciones</h3><p id="paper-notes-text"></p></div>
         </div>
         <div class="paper-contact">
@@ -213,6 +217,7 @@ const formatDate = new Intl.DateTimeFormat('es-PA', {
 });
 const issueDate = formatDate.format(new Date());
 const businessContact = 'WhatsApp 6403-3388 · dlclean507@gmail.com';
+const yappyPayment = 'Número de Yappy: 6448-1316';
 const template = get('#save-template');
 if (location.protocol === 'https:' || location.protocol === 'http:') {
     template.href = new URL(location.pathname, location.origin).href;
@@ -289,10 +294,13 @@ function update() {
     }
     get('#paper-meta').hidden = !meta.length && !validity;
     const payment = get('#payment').value.trim();
+    const isYappy = payment.toLowerCase() === 'yappy';
     const note = get('#observations').value.trim();
     get('#paper-terms').hidden = !payment && !note;
     get('#paper-payment').hidden = !payment;
     get('#paper-payment-text').textContent = payment;
+    get('#paper-yappy').hidden = !isYappy;
+    get('#paper-yappy').textContent = isYappy ? yappyPayment : '';
     get('#paper-notes').hidden = !note;
     get('#paper-notes-text').textContent = note;
     get('#manual-copy').hidden = true;
@@ -306,6 +314,7 @@ function update() {
         '', ...detail,
         '', `*Total: ${money.format(total / 100)} USD*`,
         ...(payment ? [`Forma de pago: ${payment}`] : []),
+        ...(isYappy ? [yappyPayment] : []),
         ...(validity ? [`Válida hasta: ${validity}`] : []),
         ...(note ? ['', `Observaciones: ${note}`] : []),
         '', businessContact,
