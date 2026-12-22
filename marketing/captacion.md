@@ -2,7 +2,7 @@
 
 ## Qué vender primero
 
-**Hogares.** Lavado de sofá a domicilio desde $35 para dos puestos. Usa el antes y después del sillón marrón. Para cualificar la consulta pide barrio, puestos y fotos. Ofrece cotizar varias piezas en una visita cuando el cliente ya consulta por una.
+**Hogares.** Lavado de sofá a domicilio a $20 por puesto. Usa el antes y después del sillón marrón. Para cualificar la consulta pide barrio, puestos y fotos. Ofrece cotizar varias piezas en una visita cuando el cliente ya consulta por una.
 
 **Empresas.** Limpieza de tapicería por cantidad, ubicación y disponibilidad. Empieza con administradores de alojamientos y operadores de oficinas. El primer contacto busca una conversación con quien coordina mantenimiento y una cotización con fotos y cantidades.
 
@@ -19,7 +19,7 @@ Los enlaces están preparados para la versión nueva. El origen se escribe en el
 
 **Texto para la publicación**
 
-> Así quedó este sillón después del lavado. Si el tuyo tiene manchas o marcas del uso diario, mándanos una foto y dinos en qué zona estás. Sofá de 2 puestos desde $35. Atendemos en Ciudad de Panamá, Panamá Oeste y Arraiján. Cotiza por el enlace de la bio o escríbenos al +507 6403-3388.
+> Así quedó este sillón después del lavado. Si el tuyo tiene manchas o marcas del uso diario, mándanos una foto y dinos en qué zona estás. Lavado de sofás y sillones a $20 por puesto. Atendemos en Ciudad de Panamá, Panamá Oeste y Arraiján. Cotiza por el enlace de la bio o escríbenos al +507 6403-3388.
 
 **Texto para la historia**
 
