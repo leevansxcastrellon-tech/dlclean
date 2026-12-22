@@ -82,12 +82,14 @@ figure img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; 
 figcaption { position: absolute; left: 8px; top: 8px; padding: 4px 8px; border-radius: 5px; background: var(--ink); color: white; font-size: .74rem; font-weight: 750; }
 figure:last-child figcaption { background: var(--lime); color: var(--ink); }
 .case h3 { padding: 15px 14px; margin: 0; font-size: 1.15rem; }
-.work-video { display: grid; grid-template-columns: minmax(0, 235px) minmax(0, 1fr); align-items: center; gap: clamp(18px, 4vw, 50px); margin-top: 20px; padding: clamp(14px, 3vw, 30px); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
-.work-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 7px; background: var(--ink); }
-.work-video p { color: var(--muted); max-width: 54ch; margin-bottom: 8px; }
-@media (max-width: 580px) {
-  .work-video { grid-template-columns: 1fr; }
-  .work-video video { max-width: 222px; margin-inline: auto; }
+.work-videos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 20px; }
+.work-video { display: grid; grid-template-rows: auto 1fr; gap: 13px; min-width: 0; padding: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.work-video video { display: block; width: 100%; max-width: 216px; height: auto; aspect-ratio: 9 / 16; margin-inline: auto; border-radius: 7px; background: var(--ink); }
+.work-video h3 { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.15; }
+.work-video p { color: var(--muted); margin: 0; font-size: .91rem; }
+@media (max-width: 680px) {
+  .work-videos { grid-template-columns: 1fr; }
+  .work-video { grid-template-columns: minmax(0, 128px) minmax(0,1fr); grid-template-rows: auto; gap: 12px; align-items: center; }
 }
 .business { display: flex; align-items: center; justify-content: space-between; gap: 26px; background: var(--navy); color: white; border-radius: 16px; padding: clamp(24px,5vw,56px); }
 .business p:last-child { max-width: 56ch; color: #e0e2ef; margin: 14px 0 0; }
