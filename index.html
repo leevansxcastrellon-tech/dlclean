@@ -1,549 +1,163 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-PA">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DLClean Panamá | Limpieza Profesional de Tapicería</title>
-    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="img/logotipo (1).png">
-    <link rel="apple-touch-icon" sizes="180x180" href="img/logotipo (1).png">
-    <meta name="description" content="Servicios de limpieza profesional en Panamá. Especialistas en lavado de sofás, colchones, alfombras y autos. Cotiza gratis por WhatsApp.">
-    <meta name="keywords" content="limpieza de tapicería en Panamá, limpieza de colchones, limpieza de sofás, lavado de autos, DL Clean, Arraiján">
-    
-    <!-- Fuentes Google  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-    
-    <!-- Iconos (FontAwesome) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Supabase JS Client CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Configuración de Colores Personalizada -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            dark: '#0f172a',    /* Azul oscuro serio */
-                            primary: '#0284c7', /* Azul vibrante confiable */
-                            light: '#e0f2fe',   /* Azul muy claro fondo */
-                            accent: '#0d9488',  /* Turquesa limpieza */
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Roboto', 'sans-serif'],
-                        heading: ['Montserrat', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Estilos personalizados adicionales */
-        html { scroll-behavior: smooth; }
-        
-        .hero-overlay {
-            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.6));
-        }
-
-        .hero-with-bg {
-            background-image: 
-                linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)),
-                url('img/imagen de fondo del sitio.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-
-        .text-shadow {
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        /* Animaciones de entrada */
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .fade-in-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Tarjetas de precios */
-        .price-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Botón flotante animado */
-        .float-wa {
-            animation: pulse-green 2s infinite;
-        }
-        @keyframes pulse-green {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-
-        /* Estilo para el input de testimonios */
-        .input-style {
-            background-color: #f3f4f6;
-            border: 2px solid transparent;
-            transition: all 0.3s;
-        }
-        .input-style:focus {
-            background-color: #fff;
-            border-color: #0284c7;
-            outline: none;
-        }
-
-        /* Limitar líneas de texto en comentarios */
-        .line-clamp-4 {
-            display: -webkit-box;
-            -webkit-line-clamp: 4;
-            line-clamp: 4;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b35">
+  <title>Limpieza de tapicería a domicilio en Panamá | DL Clean</title>
+  <meta name="description" content="Lavado de sofás, colchones, sillas, alfombras y autos en Ciudad de Panamá, Panamá Oeste y Arraiján. Consulta precios y cotiza por WhatsApp.">
+  <link rel="canonical" href="https://leevansxcastrellon-tech.github.io/dlclean/">
+  <link rel="icon" href="img/icono.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PA">
+  <meta property="og:title" content="Limpieza de tapicería a domicilio en Panamá | DL Clean">
+  <meta property="og:description" content="Lavado de sofás, colchones, sillas, alfombras y autos en Ciudad de Panamá, Panamá Oeste y Arraiján. Consulta precios y cotiza por WhatsApp.">
+  <meta property="og:url" content="https://leevansxcastrellon-tech.github.io/dlclean/">
+  <meta property="og:image" content="https://leevansxcastrellon-tech.github.io/dlclean/img/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DL Clean, limpieza de tapicería a domicilio en Panamá">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://leevansxcastrellon-tech.github.io/dlclean/#negocio","name":"DL Clean","url":"https://leevansxcastrellon-tech.github.io/dlclean/","description":"Lavado de sofás, colchones, sillas, alfombras y autos en Ciudad de Panamá, Panamá Oeste y Arraiján. Consulta precios y cotiza por WhatsApp.","telephone":"+50764033388","image":"https://leevansxcastrellon-tech.github.io/dlclean/img/limpieza-1200.webp","logo":"https://leevansxcastrellon-tech.github.io/dlclean/img/marca.webp","areaServed":["Ciudad de Panamá","Panamá Oeste","Arraiján"],"openingHours":"Mo-Su 09:00-18:00","sameAs":["https://www.instagram.com/dlcleanpty/","https://www.tiktok.com/@dlclean.pty"]}</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-<body class="font-sans text-gray-700 bg-slate-50 antialiased">
-
-    <!-- Navegación -->
-    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur shadow-md transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16 sm:h-20 md:h-24"> <!-- Altura responsiva -->
-                <!-- Logo -->
-                <div class="flex-shrink-0 flex items-center cursor-pointer gap-3" onclick="window.scrollTo(0,0)">
-                    <img src="img/logotipo (1).png" alt="DL Clean Logo" class="h-16 sm:h-20 md:h-24 w-auto">
-                    <div id="text-logo" class="flex items-center gap-1">
-                        <div>
-                            <span class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-brand-dark tracking-tighter">DL</span>
-                            <span class="font-heading font-light text-2xl sm:text-3xl md:text-4xl text-brand-primary">Clean</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Menú Desktop -->
-                <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#inicio" class="text-gray-600 hover:text-brand-primary font-medium transition">Inicio</a>
-                    <a href="#servicios" class="text-gray-600 hover:text-brand-primary font-medium transition">Precios</a>
-                    <a href="#galeria" class="text-gray-600 hover:text-brand-primary font-medium transition">Resultados</a>
-                    <a href="#testimonios" class="text-gray-600 hover:text-brand-primary font-medium transition">Opiniones</a>
-                    <a href="https://wa.me/50764033388" target="_blank" class="bg-brand-primary text-white px-5 py-2 rounded-full font-bold hover:bg-sky-700 transition shadow-lg transform hover:scale-105">
-                        <i class="fa-brands fa-whatsapp mr-2"></i> Cotizar
-                    </a>
-                </div>
-
-                <!-- Botón Menú Móvil -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-primary focus:outline-none">
-                        <i class="fa-solid fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#inicio" aria-label="DL Clean, inicio"><img src="img/marca.webp" width="44" height="44" alt=""><span>DL Clean</span></a>
+      <nav aria-label="Principal">
+        <a href="#servicios">Servicios</a><a href="#galeria">Resultados</a><a href="#empresas">Empresas</a>
+      </nav>
+      <a class="button header-action" href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Vi%20su%20web%20y%20quiero%20cotizar%20una%20limpieza."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4ZM8 11h8m-8 3h5"/></svg> WhatsApp</a>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="portada">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z M14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg> Servicio a domicilio en Panamá</p>
+          <h1 id="portada">Limpieza profunda <em>de tapicería.</em></h1>
+          <p class="intro">Lavamos sofás, colchones, sillas, alfombras e interiores de autos. Cuéntanos qué quieres limpiar y cotiza por WhatsApp.</p>
+          <div class="actions">
+            <a class="button primary" href="#cotizar">Pedir cotización <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+            <a class="button outline" href="#galeria">Ver antes y después</a>
+          </div>
         </div>
-        <!-- Menú Móvil Desplegable -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t shadow-xl">
-            <a href="#inicio" class="block py-3 px-4 text-gray-700 hover:bg-brand-light border-b border-gray-100">Inicio</a>
-            <a href="#servicios" class="block py-3 px-4 text-gray-700 hover:bg-brand-light border-b border-gray-100">Precios</a>
-            <a href="#galeria" class="block py-3 px-4 text-gray-700 hover:bg-brand-light border-b border-gray-100">Resultados</a>
-            <a href="#contacto" class="block py-3 px-4 text-gray-700 hover:bg-brand-light">Contacto</a>
-            <a href="#testimonios" class="block py-3 px-4 text-gray-700 hover:bg-brand-light border-b border-gray-100">Opiniones</a>
+        <div class="hero-media">
+          <img src="img/limpieza-1200.webp" srcset="img/limpieza-640.webp 640w, img/limpieza-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 52vw" width="1200" height="800" fetchpriority="high" alt="Limpieza con extractor sobre un sofá de tela gris">
         </div>
-    </nav>
-
-    <!-- HERO SECTION -->
-    <header id="inicio" class="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-20 sm:pt-24 md:pt-28 pb-8 hero-with-bg">
-        <!-- Overlay con gradiente -->
-        <div class="absolute inset-0 z-10 bg-gradient-to-b from-brand-dark/50 to-brand-dark/80"></div>
-
-        <!-- Contenido -->
-        <div class="relative z-20 text-center px-6 sm:px-8 max-w-4xl mx-auto fade-in-up">
-            <span class="inline-block py-1 px-3 rounded-full bg-brand-accent/20 border border-brand-accent/50 text-brand-accent text-xs sm:text-sm font-bold mb-3 sm:mb-4 backdrop-blur-sm uppercase tracking-wider">
-                Especialistas en Limpieza Profunda
-            </span>
-            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white mb-4 sm:mb-6 leading-tight text-shadow">
-                Cuidamos tu espacio como si fuera <span class="text-brand-primary bg-white/10 px-2 rounded">nuestro</span>
-            </h1>
-            <!-- DESCRIPCIÓN CORREGIDA (Sin "Número 1", enfocada en calidad) -->
-            <p class="text-base sm:text-lg md:text-xl text-gray-200 mb-6 sm:mb-8 max-w-2xl mx-auto font-light leading-relaxed">
-                Renueva tus muebles y elimina ácaros con un servicio profesional caracterizado por la atención al detalle y nuestro compromiso absoluto con la higiene de tu hogar.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4 sm:px-0">
-                <a href="https://wa.me/50764033388?text=Hola%20DL%20Clean,%20quisiera%20una%20cotización%20para..." target="_blank" class="bg-brand-primary text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-sky-600 transition shadow-xl flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-xl sm:text-2xl"></i> Cotiza ahora
-                </a>
-                <a href="#servicios" class="bg-transparent border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-white hover:text-brand-dark transition flex items-center justify-center">
-                    Ver Precios
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- SECCIÓN DE SERVICIOS Y PRECIOS -->
-    <section id="servicios" class="py-12 sm:py-16 md:py-20 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-8 sm:mb-12 fade-in-up">
-                <h2 class="font-heading text-brand-dark text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">Catálogo de Servicios</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">Selecciona una categoría para ver nuestros precios referenciales.</p>
-                
-                <!-- Pestañas (Tabs) -->
-                <div class="flex justify-center gap-4 mt-8">
-                    <button onclick="switchTab('hogar')" id="btn-hogar" class="px-6 py-2 rounded-full font-bold bg-brand-primary text-white shadow-lg transition transform hover:scale-105 active-tab">
-                        <i class="fa-solid fa-house mr-2"></i> Hogar
-                    </button>
-                    <button onclick="switchTab('empresas')" id="btn-empresas" class="px-6 py-2 rounded-full font-bold bg-white text-gray-500 border hover:bg-gray-100 transition">
-                        <i class="fa-solid fa-building mr-2"></i> Empresas
-                    </button>
-                </div>
-            </div>
-
-            <!-- Contenedor Hogar -->
-            <div id="tab-hogar" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 fade-in-up">
-                
-                <!-- Item 1: Sofás -->
-                <div class="price-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition relative overflow-hidden">
-                    <div class="absolute top-0 right-0 bg-brand-light p-3 rounded-bl-2xl text-brand-primary">
-                        <i class="fa-solid fa-couch text-2xl"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold text-gray-800 mb-2">Limpieza de Sofás</h3>
-                    <p class="text-gray-500 text-sm mb-4">Lavado profundo, eliminación de manchas y olores.</p>
-                    <div class="space-y-3 mb-6 border-t pt-4">
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">2 Puestos</span>
-                            <span class="font-bold text-brand-primary">$35.00</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">3 Puestos</span>
-                            <span class="font-bold text-brand-primary">$45.00</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">Seccional L</span>
-                            <span class="font-bold text-brand-primary">Desde $55.00</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/50764033388?text=Hola,%20me%20interesa%20lavar%20mi%20sofá..." target="_blank" class="block w-full text-center bg-brand-dark text-white py-3 rounded-xl hover:bg-brand-primary transition font-semibold">
-                        Agendar Cita
-                    </a>
-                </div>
-
-                <!-- Item 2: Colchones -->
-                <div class="price-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition relative overflow-hidden">
-                    <div class="absolute top-0 right-0 bg-brand-light p-3 rounded-bl-2xl text-brand-primary">
-                        <i class="fa-solid fa-bed text-2xl"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold text-gray-800 mb-2">Colchones</h3>
-                    <p class="text-gray-500 text-sm mb-4">Desinfección anti-ácaros y blanqueamiento.</p>
-                    <div class="space-y-3 mb-6 border-t pt-4">
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">Twin / 3/4</span>
-                            <span class="font-bold text-brand-primary">$25.00</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">Full / Doble</span>
-                            <span class="font-bold text-brand-primary">$35.00</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">Queen / King</span>
-                            <span class="font-bold text-brand-primary">$45.00 - $55.00</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/50764033388?text=Hola,%20me%20interesa%20limpiar%20mis%20colchones..." target="_blank" class="block w-full text-center bg-brand-dark text-white py-3 rounded-xl hover:bg-brand-primary transition font-semibold">
-                        Agendar Cita
-                    </a>
-                </div>
-
-                <!-- Item 3: Sillas de Comedor (CORREGIDO) -->
-                <div class="price-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition relative overflow-hidden">
-                    <div class="absolute top-0 right-0 bg-brand-light p-3 rounded-bl-2xl text-brand-primary">
-                        <i class="fa-solid fa-chair text-2xl"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold text-gray-800 mb-2">Sillas de Comedor</h3>
-                    <p class="text-gray-500 text-sm mb-4">Restauramos el color y la higiene de sus sillas.</p>
-                    <div class="space-y-3 mb-6 border-t pt-4">
-                        <!-- Estructura de precios corregida -->
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">Asiento solamente</span>
-                            <span class="font-bold text-brand-primary">$5.00 - $8.00 </span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">Asiento + Respaldar</span>
-                            <span class="font-bold text-brand-primary">$15.00 </span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/50764033388?text=Hola,%20me%20interesa%20limpiar%20mis%20sillas..." target="_blank" class="block w-full text-center bg-brand-dark text-white py-3 rounded-xl hover:bg-brand-primary transition font-semibold">
-                        Agendar Cita
-                    </a>
-                </div>
-
-                 <!-- Item 4: Autos (CORREGIDO) -->
-                 <div class="price-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition relative overflow-hidden">
-                    <div class="absolute top-0 right-0 bg-brand-light p-3 rounded-bl-2xl text-brand-primary">
-                        <i class="fa-solid fa-car text-2xl"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold text-gray-800 mb-2">Interior de Autos</h3>
-                    <p class="text-gray-500 text-sm mb-4">Limpieza completa y detallada del vehículo.</p>
-                    <div class="space-y-3 mb-6 border-t pt-4">
-                        <!-- Precios corregidos y eliminación de 'Interior Completo' extra -->
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">Sedán</span>
-                            <span class="font-bold text-brand-primary">$55.00</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">SUV / 4x4</span>
-                            <span class="font-bold text-brand-primary">$75.00</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/50764033388?text=Hola,%20me%20interesa%20limpiar%20mi%20auto..." target="_blank" class="block w-full text-center bg-brand-dark text-white py-3 rounded-xl hover:bg-brand-primary transition font-semibold">
-                        Agendar Cita
-                    </a>
-                </div>
-
-                <!-- Item 5: Alfombras -->
-                <div class="price-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition relative overflow-hidden">
-                    <div class="absolute top-0 right-0 bg-brand-light p-3 rounded-bl-2xl text-brand-primary">
-                        <i class="fa-solid fa-rug text-2xl"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold text-gray-800 mb-2">Alfombras</h3>
-                    <p class="text-gray-500 text-sm mb-4">Eliminamos manchas por mascotas y uso diario.</p>
-                    <div class="space-y-3 mb-6 border-t pt-4">
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">Pequeña (Area Rug)</span>
-                            <span class="font-bold text-brand-primary">$20.00</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600">Mediana/Grande</span>
-                            <span class="font-bold text-brand-primary">Cotizar por foto</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/50764033388?text=Hola,%20quisiera%20cotizar%20una%20alfombra..." target="_blank" class="block w-full text-center bg-brand-dark text-white py-3 rounded-xl hover:bg-brand-primary transition font-semibold">
-                        Enviar Foto
-                    </a>
-                </div>
-            </div>
-
-            <!-- Contenedor Empresas (CORREGIDO) -->
-            <div id="tab-empresas" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Tarjeta Corporativa -->
-                <div class="price-card bg-white p-6 rounded-2xl shadow-sm border-l-4 border-brand-primary relative overflow-hidden col-span-1 md:col-span-2 lg:col-span-3">
-                    <div class="flex flex-col md:flex-row items-center gap-6">
-                        <div class="p-6 bg-brand-light rounded-full text-brand-primary">
-                            <i class="fa-solid fa-briefcase text-4xl"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h3 class="font-heading text-2xl font-bold text-gray-800 mb-2">Servicios Corporativos</h3>
-                            <!-- Descripción corregida -->
-                            <p class="text-gray-600 mb-4">Atendemos oficinas, restaurantes, cines y vehículos corporativos. Ofrecemos facturación y horarios ajustados a las necesidades de su empresa.</p>
-                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600 mb-4">
-                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Limpieza de sillas de oficina</li>
-                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Limpieza de vehículos corporativos</li>
-                                
-                            </ul>
-                        </div>
-                        <div>
-                            <a href="https://wa.me/50764033388?text=Hola,%20soy%20empresa%20y%20requiero%20una%20inspección..." target="_blank" class="inline-block bg-brand-accent text-white px-8 py-4 rounded-xl font-bold hover:bg-teal-700 transition shadow-lg">
-                                Solicitar Inspección Gratis
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-8 text-center">
-                <p class="text-xs text-gray-400 italic">* Precios referenciales sujetos a evaluación según el estado del mueble y ubicación.</p>
-            </div>
-        </div>
+      </div>
     </section>
-
-    <!-- GALERÍA ANTES Y DESPUÉS -->
-    <section id="galeria" class="py-12 sm:py-16 md:py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-8 sm:mb-12 md:mb-16 fade-in-up">
-                <span class="text-brand-primary font-bold tracking-widest uppercase text-xs sm:text-sm">Evidencia Real</span>
-                <h2 class="font-heading text-brand-dark text-2xl sm:text-3xl md:text-4xl font-bold mt-2">Transformaciones Increíbles</h2>
-            </div>
-
-            <div id="galeria-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                
-                <!-- Card 1: Cojín -->
-                <div class="group relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-xl cursor-pointer bg-gray-100" tabindex="0">
-                    <!-- Antes -->
-                    <img src="img/antes-coguin.png" alt="Limpieza de Cojín - Antes" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out opacity-100 group-hover:opacity-0 group-focus:opacity-0" style="object-fit: cover; width: 100%; height: 100%;">
-                    <div class="absolute bottom-4 left-4 bg-black/60 text-white px-4 py-1.5 rounded-full text-sm font-bold backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0 group-focus:opacity-0 pointer-events-none z-10">
-                        ANTES
-                    </div>
-
-                    <!-- Después -->
-                    <img src="img/despues-coguin.png" alt="Limpieza de Cojín - Después" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out opacity-0 group-hover:opacity-100 group-focus:opacity-100" style="object-fit: cover; width: 100%; height: 100%;">
-                    <div class="absolute bottom-4 right-4 bg-brand-primary/90 text-white px-4 py-1.5 rounded-full text-sm font-bold backdrop-blur-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none z-10">
-                        DESPUÉS
-                    </div>
-                </div>
-
-                <!-- Card 2: Sillón -->
-                <div class="group relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-xl cursor-pointer bg-gray-100" tabindex="0">
-                    <!-- Antes -->
-                    <img src="img/antes-sillon.png" alt="Limpieza de Sillón - Antes" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out opacity-100 group-hover:opacity-0 group-focus:opacity-0" style="object-fit: cover; width: 100%; height: 100%;">
-                    <div class="absolute bottom-4 left-4 bg-black/60 text-white px-4 py-1.5 rounded-full text-sm font-bold backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0 group-focus:opacity-0 pointer-events-none z-10">
-                        ANTES
-                    </div>
-
-                    <!-- Después -->
-                    <img src="img/despues-sillon.png" alt="Limpieza de Sillón - Después" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out opacity-0 group-hover:opacity-100 group-focus:opacity-100" style="object-fit: cover; width: 100%; height: 100%;">
-                    <div class="absolute bottom-4 right-4 bg-brand-primary/90 text-white px-4 py-1.5 rounded-full text-sm font-bold backdrop-blur-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none z-10">
-                        DESPUÉS
-                    </div>
-                </div>
-
-                <!-- Card 3: Sillón Marrón -->
-                <div class="group relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-xl cursor-pointer bg-gray-100" tabindex="0">
-                    <!-- Antes -->
-                    <img src="img/antes-sillonmarron.png" alt="Limpieza de Sillón Marrón - Antes" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out opacity-100 group-hover:opacity-0 group-focus:opacity-0" style="object-fit: cover; width: 100%; height: 100%;">
-                    <div class="absolute bottom-4 left-4 bg-black/60 text-white px-4 py-1.5 rounded-full text-sm font-bold backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0 group-focus:opacity-0 pointer-events-none z-10">
-                        ANTES
-                    </div>
-
-                    <!-- Después -->
-                    <img src="img/despues-sillonmarron.png" alt="Limpieza de Sillón Marrón - Después" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out opacity-0 group-hover:opacity-100 group-focus:opacity-100" style="object-fit: cover; width: 100%; height: 100%;">
-                    <div class="absolute bottom-4 right-4 bg-brand-primary/90 text-white px-4 py-1.5 rounded-full text-sm font-bold backdrop-blur-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none z-10">
-                        DESPUÉS
-                    </div>
-                </div>
-
-            </div>
-            
-            <p class="text-center mt-6 text-gray-500 text-sm">Pasa el mouse (o toca en el móvil) sobre las imágenes para ver el cambio.</p>
-        </div>
+    <div class="coverage">
+      <div class="wrap coverage-row"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z M14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg> Ciudad de Panamá · Panamá Oeste · Arraiján</span><span>Lunes a domingo · 9:00 a.m.–6:00 p.m. · Con cita previa</span></div>
+    </div>
+    <section class="section wrap" id="servicios">
+      <div class="section-title">
+        <div><p class="eyebrow">Servicios y precios</p><h2>¿Qué quieres limpiar?</h2></div>
+        <p>Precios referenciales en dólares. Confirmamos el total según tamaño, estado y ubicación.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service">
+          <div class="service-top"><span class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4M4 12a2 2 0 1 0-2 2v4h20v-4a2 2 0 1 0-2-2v2H4v-2m1 6v2m14-2v2"/></svg></span><span class="rate">Desde <strong>$35</strong></span></div>
+          <h3>Sofás y sillones</h3><p>Lavado profundo de sofás, sillones y seccionales de tela.</p>
+          <dl><div><dt>2 puestos</dt><dd>$35</dd></div><div><dt>3 puestos</dt><dd>$45</dd></div><div><dt>Seccional en L</dt><dd>Desde $55</dd></div></dl>
+          <a class="text-link" href="#cotizar" data-service="sofas">Cotizar sofás y sillones <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="service">
+          <div class="service-top"><span class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6m18 12v-6a2 2 0 0 0-2-2H8v6m-5 0h18M8 10a2 2 0 1 0-4 0"/></svg></span><span class="rate">Desde <strong>$25</strong></span></div>
+          <h3>Colchones</h3><p>Limpieza de colchones en tamaños Twin a King.</p>
+          <dl><div><dt>Twin / ¾</dt><dd>$25</dd></div><div><dt>Full / doble</dt><dd>$35</dd></div><div><dt>Queen / King</dt><dd>$45–55</dd></div></dl>
+          <a class="text-link" href="#cotizar" data-service="colchones">Cotizar colchones <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="service">
+          <div class="service-top"><span class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7M5 12h14v4H5zM6 16v5m12-5v5"/></svg></span><span class="rate">Desde <strong>$5</strong></span></div>
+          <h3>Sillas de comedor</h3><p>Lavado del asiento o del tapizado completo con respaldo.</p>
+          <dl><div><dt>Solo asiento</dt><dd>$5–8</dd></div><div><dt>Asiento y respaldo</dt><dd>$15</dd></div></dl>
+          <a class="text-link" href="#cotizar" data-service="sillas">Cotizar sillas de comedor <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="service">
+          <div class="service-top"><span class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 3v2m4-2v2m4-2v2M8 19v2m4-2v2m4-2v2m-8-9 4-4 4 4-4 4z"/></svg></span><span class="rate">Desde <strong>$20</strong></span></div>
+          <h3>Alfombras</h3><p>Cotiza según el tamaño y el estado de tu alfombra.</p>
+          <dl><div><dt>Alfombra pequeña</dt><dd>$20</dd></div><div><dt>Mediana o grande</dt><dd>Cotizar por foto</dd></div></dl>
+          <a class="text-link" href="#cotizar" data-service="alfombras">Cotizar alfombras <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="service">
+          <div class="service-top"><span class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10l2-5h10l2 5M4 18v2m16-2v2M3 15v-2a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5H3zm4-1h1m8 0h1"/></svg></span><span class="rate">Desde <strong>$55</strong></span></div>
+          <h3>Interior de autos</h3><p>Limpieza detallada para sedanes, SUV y 4x4.</p>
+          <dl><div><dt>Sedán</dt><dd>$55</dd></div><div><dt>SUV / 4×4</dt><dd>$75</dd></div></dl>
+          <a class="text-link" href="#cotizar" data-service="autos">Cotizar interior de autos <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="service callout">
+          <h3>¿Tienes varias piezas?</h3><p>Indica cuántas son y qué quieres limpiar. Podemos revisar todo en la misma consulta.</p>
+          <a class="text-link" href="#cotizar" data-service="varios">Cotizar varias piezas <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        </article>
+      </div>
     </section>
-
-    <!-- TESTIMONIOS -->
-    <section id="testimonios" class="py-12 sm:py-16 md:py-20 bg-brand-light">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 class="font-heading text-center text-2xl sm:text-3xl font-bold text-brand-dark mb-6 sm:mb-10">Lo que dicen nuestros clientes</h2>
-            
-            <!-- Carrusel de Opiniones -->
-            <div class="relative px-8 sm:px-12">
-                <!-- Botón Anterior -->
-                <button id="carousel-prev" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg rounded-full w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-brand-primary hover:bg-brand-primary hover:text-white transition">
-                    <i class="fa-solid fa-chevron-left text-sm sm:text-lg"></i>
-                </button>
-                
-                <!-- Contenedor del Carrusel -->
-                <div class="overflow-hidden">
-                    <div id="reviews-container" class="flex gap-4 transition-transform duration-500 ease-in-out">
-                        <!-- Las opiniones se cargarán dinámicamente desde Supabase -->
-                    </div>
-                </div>
-                
-                <!-- Botón Siguiente -->
-                <button id="carousel-next" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg rounded-full w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-brand-primary hover:bg-brand-primary hover:text-white transition">
-                    <i class="fa-solid fa-chevron-right text-sm sm:text-lg"></i>
-                </button>
-            </div>
-            
-            <!-- Indicadores del carrusel -->
-            <div id="carousel-dots" class="flex justify-center gap-2 mt-6">
-                <!-- Se generan dinámicamente -->
-            </div>
-            
-            <!-- Mensaje si no hay opiniones -->
-            <div id="no-reviews-message" class="hidden text-center py-12">
-                <i class="fa-regular fa-comments text-6xl text-gray-300 mb-4"></i>
-                <p class="text-gray-500">Sé el primero en dejarnos tu opinión</p>
-            </div>
-
-            <!-- Formulario para agregar reseña -->
-            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg max-w-lg mx-auto fade-in-up mt-8 sm:mt-12">
-                <h3 class="text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-gray-800">Déjanos tu opinión</h3>
-                <form id="review-form" class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Tu Nombre</label>
-                        <input type="text" id="review-name" required class="w-full px-4 py-2 rounded-lg input-style" placeholder="Ej: Juan Pérez">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Tu Comentario</label>
-                        <textarea id="review-text" required rows="3" class="w-full px-4 py-2 rounded-lg input-style" placeholder="Cuéntanos tu experiencia..."></textarea>
-                    </div>
-                    <button type="submit" class="w-full bg-brand-accent text-white font-bold py-3 rounded-lg hover:bg-teal-700 transition">
-                        Publicar Comentario
-                    </button>
-                </form>
-            </div>
+    <section class="section results" id="galeria">
+      <div class="wrap">
+        <div class="section-title"><div><p class="eyebrow">Trabajos de DL Clean</p><h2>Antes y después.</h2></div><p>El resultado depende del material, el desgaste y el tipo de mancha.</p></div>
+        <div class="gallery">
+          <article class="case"><div class="pair"><figure><img src="img/antes-sillon.webp" width="400" height="480" alt="Sillón beige antes de la limpieza" loading="lazy" decoding="async"><figcaption>Antes</figcaption></figure><figure><img src="img/despues-sillon.webp" width="400" height="480" alt="Sillón beige después de la limpieza" loading="lazy" decoding="async"><figcaption>Después</figcaption></figure></div><h3>Sillón beige</h3></article>
+          <article class="case"><div class="pair"><figure><img src="img/antes-sillonmarron.webp" width="400" height="480" alt="Sillón marrón antes de la limpieza" loading="lazy" decoding="async"><figcaption>Antes</figcaption></figure><figure><img src="img/despues-sillonmarron.webp" width="400" height="480" alt="Sillón marrón después de la limpieza" loading="lazy" decoding="async"><figcaption>Después</figcaption></figure></div><h3>Sillón marrón</h3></article>
+          <article class="case"><div class="pair"><figure><img src="img/antes-coguin.webp" width="400" height="480" alt="Cojín de asiento antes de la limpieza" loading="lazy" decoding="async"><figcaption>Antes</figcaption></figure><figure><img src="img/despues-coguin.webp" width="400" height="480" alt="Cojín de asiento después de la limpieza" loading="lazy" decoding="async"><figcaption>Después</figcaption></figure></div><h3>Cojín de asiento</h3></article>
         </div>
+      </div>
     </section>
-
-    <!-- FOOTER / CONTACTO -->
-    <footer id="contacto" class="bg-brand-dark text-white pt-10 sm:pt-16 pb-6 sm:pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-12 border-b border-gray-700 pb-8 sm:pb-12">
-                <!-- Info -->
-                <div class="text-center sm:text-left">
-                    <h3 class="text-xl sm:text-2xl font-heading font-bold mb-3 sm:mb-4">DL Clean<span class="text-brand-primary">.</span></h3>
-                    <p class="text-gray-400 mb-4 sm:mb-6 text-sm sm:text-base">Expertos en limpieza y desinfección de tapicería en Panamá. Servicio a domicilio garantizado.</p>
-                    <div class="flex space-x-4 justify-center sm:justify-start">
-                        <a href="https://www.instagram.com/dlcleanpty?igsh=ZTRpcnY4aGZ5cWNh" target="_blank" class="bg-gray-800 hover:bg-pink-600 w-10 h-10 rounded-full flex items-center justify-center transition">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://www.tiktok.com/@dlclean.pty?_r=1&_t=ZS-92bkaFbakT7" target="_blank" class="bg-gray-800 hover:bg-black w-10 h-10 rounded-full flex items-center justify-center transition border border-gray-700">
-                            <i class="fa-brands fa-tiktok"></i>
-                        </a>
-                        <a href="https://wa.me/50764033388" target="_blank" class="bg-gray-800 hover:bg-green-500 w-10 h-10 rounded-full flex items-center justify-center transition">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Contacto (CORREGIDO: Sin email, ubicación actualizada) -->
-                <div class="text-center sm:text-left">
-                    <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-brand-light">Contáctanos</h4>
-                    <ul class="space-y-2 sm:space-y-3 text-gray-400 text-sm sm:text-base">
-                        <li class="flex items-start">
-                            <i class="fa-solid fa-phone mt-1 mr-3 text-brand-primary"></i>
-                            <span>+507 6403-3388</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fa-solid fa-location-dot mt-1 mr-3 text-brand-primary"></i>
-                            <span>Ciudad de Panamá, Panamá Oeste, Arraiján.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Link Rápido (CORREGIDO: Horario unificado) -->
-                <div class="text-center sm:text-left sm:col-span-2 md:col-span-1">
-                    <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-brand-light">Horario de Atención</h4>
-                    <ul class="space-y-1 sm:space-y-2 text-gray-400 text-sm sm:text-base">
-                        <li>Lunes a Domingo</li>
-                        <li>9:00 a.m. – 6:00 p.m.</li>
-                        <li class="text-brand-primary italic text-sm mt-2">(Atención con previa cita)</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="pt-6 sm:pt-8 text-center text-gray-500 text-xs sm:text-sm">
-                &copy; 2024 DLClean. Todos los derechos reservados.
-            </div>
+    <section class="section wrap" id="empresas">
+      <div class="business">
+        <div><p class="eyebrow">DL Clean para empresas</p><h2>Limpieza para tu negocio.</h2><p>Atendemos oficinas, restaurantes, cines y flotas. Consulta por limpieza de sillas y vehículos corporativos, facturación y coordinación de horarios.</p></div>
+        <a class="button primary" href="#cotizar" data-service="empresas">Pedir cotización empresarial <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </section>
+    <section class="section quote" id="cotizar">
+      <div class="wrap quote-grid">
+        <div>
+          <p class="eyebrow">Cotización por WhatsApp</p><h2>Cuéntanos qué quieres limpiar.</h2>
+          <ol class="steps">
+            <li>Elige un servicio e indica tu zona.</li>
+            <li>Abre WhatsApp y adjunta fotos de las piezas y las manchas.</li>
+            <li>Confirmamos el precio y coordinamos la cita contigo.</li>
+          </ol>
+          <p class="direct">También puedes <a href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Vi%20su%20web%20y%20quiero%20cotizar%20una%20limpieza.">escribir al +507 6403-3388</a>.</p>
         </div>
-    </footer>
-
-    <!-- WhatsApp Flotante -->
-    <a href="https://wa.me/50764033388?text=Hola,%20vi%20su%20p%C3%A1gina%20web%20y%20me%20interesa%20una%20limpieza." target="_blank" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-green-500 text-white p-3 sm:p-4 rounded-full shadow-2xl float-wa hover:bg-green-600 transition flex items-center gap-2 group">
-        <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 whitespace-nowrap font-bold hidden sm:block">¡Cotiza ya!</span>
-        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
-    </a>
-
-    <!-- ARCHIVOS DE SUPABASE (Configuración y Cliente) - DEBEN IR PRIMERO -->
-    <script src="supabase/config.js"></script>
-    <script src="supabase/supabaseClient.js"></script>
-    <!-- Script principal -->
-    <script src="script.js"></script>
+        <div class="quote-card">
+          <form id="quote-form" hidden>
+            <label for="service">Servicio</label>
+            <select id="service" name="service" required>
+              <option value="">Selecciona un servicio</option>
+              <option value="sofas">Sofás y sillones</option><option value="colchones">Colchones</option><option value="sillas">Sillas de comedor</option><option value="alfombras">Alfombras</option><option value="autos">Interior de autos</option><option value="varios">Varias piezas o servicios</option><option value="empresas">Servicios para empresas</option>
+            </select>
+            <label for="zone">Barrio o zona</label>
+            <input id="zone" name="zone" required pattern=".*\S.*" maxlength="80" placeholder="Ej. Brisas del Golf" aria-describedby="zone-hint">
+            <small id="zone-hint">Con el área basta para revisar cobertura.</small>
+            <label for="description">Cantidad, tamaño o tipo <small>(opcional)</small></label>
+            <textarea id="description" name="description" rows="3" maxlength="400" placeholder="Ej. Un sofá de 3 puestos con manchas en los asientos"></textarea>
+            <button class="button primary" type="submit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4ZM8 11h8m-8 3h5"/></svg> Abrir WhatsApp</button>
+            <small>Revisa el mensaje y envíalo desde WhatsApp.</small>
+          </form>
+          <noscript><a class="button primary" href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Vi%20su%20web%20y%20quiero%20cotizar%20una%20limpieza.">Cotizar por WhatsApp <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></noscript>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap faq" id="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+        <details><summary>¿En qué zonas trabajan?</summary><p>Atendemos a domicilio en Ciudad de Panamá, Panamá Oeste y Arraiján. Indica tu barrio al cotizar para confirmar disponibilidad.</p></details>
+        <details><summary>¿Qué fotos ayudan a cotizar?</summary><p>Envía una foto de la pieza completa y otra de cerca si tiene manchas. Para alfombras, incluye las medidas. Para sillas o sofás, indica la cantidad y el número de puestos.</p></details>
+        <details><summary>¿Se quitan todas las manchas?</summary><p>Depende de la tela, del origen de la mancha y de cuánto tiempo lleva ahí. Una foto nos ayuda a evaluar el estado antes de la visita.</p></details>
+        <details><summary>¿Cómo confirmo mi cita?</summary><p>Una vez revisemos tu solicitud, te confirmamos el precio y las fechas disponibles por WhatsApp. Atendemos con cita previa.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer id="contacto">
+    <div class="wrap footer-grid">
+      <div><a class="brand" href="#inicio"><img src="img/marca.webp" width="44" height="44" alt=""><span>DL Clean</span></a><p>Limpieza de tapicería a domicilio en Panamá.</p></div>
+      <div><h2>Contacto</h2><a href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Vi%20su%20web%20y%20quiero%20cotizar%20una%20limpieza.">WhatsApp +507 6403-3388</a><a href="tel:+50764033388">Llamar a DL Clean</a><a href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Ya%20utilic%C3%A9%20su%20servicio%20y%20quiero%20dejar%20mi%20opini%C3%B3n.">Dejar una opinión</a></div>
+      <div><h2>Más trabajos</h2><a href="https://www.instagram.com/dlcleanpty/">Instagram</a><a href="https://www.tiktok.com/@dlclean.pty">TikTok</a></div>
+    </div>
+  </footer>
+  <a class="mobile-chat button primary" href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Vi%20su%20web%20y%20quiero%20cotizar%20una%20limpieza."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4ZM8 11h8m-8 3h5"/></svg> WhatsApp</a>
 </body>
 </html>
