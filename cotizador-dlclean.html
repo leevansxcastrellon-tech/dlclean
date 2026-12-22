@@ -42,32 +42,44 @@
   .primary { background: var(--accent); border-color: var(--accent); }
   .primary:hover { background: #c6dca0; }
   .add { margin-block: 10px 16px; }
-  .preview h2 { margin: 0; letter-spacing: -.025em; }
-  .paper-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
-  .paper-brand { display: flex; align-items: center; gap: 9px; }
-  .paper-brand img { display: block; width: clamp(34px, 7vw, 52px); height: auto; flex: none; }
-  .paper-name { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -.025em; }
+  .paper {
+    --paper-ink: #20221f;
+    --paper-line: #d9dbd4;
+    --paper-muted: #53574e;
+    color: var(--paper-ink);
+    padding: clamp(14px, 2.65vw, 30px);
+  }
+  .paper-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 19px; }
+  .paper-brand { display: flex; align-items: center; gap: 8px; }
+  .paper-brand img { display: block; width: clamp(34px, 7vw, 48px); height: auto; flex: none; }
+  .paper-name { margin: 0; font-size: .99rem; font-weight: 760; letter-spacing: -.018em; }
+  .paper-head .hint { margin: 2px 0 0; color: var(--paper-muted); font-size: .72rem; }
   .paper-title { text-align: right; }
-  .paper-head .hint { margin: 2px 0 0; }
-  .date { white-space: nowrap; font-size: .77rem; color: var(--muted); }
-  .paper-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 9px; margin: 12px 0 0; padding: 9px 10px; background: #f6f6f1; font-size: .84rem; overflow-wrap: anywhere; }
+  .paper-title h2 { margin: 0 0 3px; font: 400 clamp(1.45rem, 3.5vw, 2.5rem)/1 Georgia, serif; letter-spacing: -.045em; }
+  .date { white-space: nowrap; font-size: .75rem; color: var(--paper-muted); }
+  .paper-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 9px 15px; margin: 0; font-size: .83rem; overflow-wrap: anywhere; }
   .paper-meta div { min-width: 0; }
-  .paper-meta dt, .terms h3 { font-size: .76rem; font-weight: 750; }
+  .paper-meta dt, .terms h3, .paper-contact h3 { color: var(--paper-muted); font-size: .69rem; font-weight: 700; letter-spacing: .055em; text-transform: uppercase; }
   .paper-meta dd { margin: 2px 0 0; }
-  .paper th { background: #f2f3ed; }
-  table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 12px; }
-  th,td { padding: 8px 3px; border-bottom: 1px solid var(--line); text-align: right; font-size: .8rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-  th:first-child,td:first-child { text-align: left; width: 40%; padding-left: 0; }
-  th:nth-child(2) { width: 14%; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 19px; border-top: 1px solid #a6a99d; }
+  th,td { padding: 9px 4px; border-bottom: 1px solid var(--paper-line); text-align: right; font-size: .8rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  th { color: var(--paper-muted); font-size: .72rem; }
+  th:first-child,td:first-child { text-align: left; width: 43%; padding-left: 0; }
+  th:nth-child(2) { width: 12%; }
   td:last-child,th:last-child { padding-right: 0; }
-  .total { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding-block: 9px; border-bottom: 1px solid var(--ink); font-weight: 800; }
-  .terms { display: grid; gap: 10px; font-size: .85rem; }
-  .terms p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .paper-foot { display: grid; gap: 6px; color: var(--muted); font-size: .78rem; margin: 15px 0 0; padding-top: 11px; border-top: 1px solid var(--line); }
-  .paper-foot p { margin: 0; }
-  .paper-foot h3 { color: var(--ink); font-size: .79rem; }
-  .paper-contact { display: flex; flex-wrap: wrap; gap: 4px 13px; margin-top: 2px; }
-  .paper-contact a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .total { display: flex; justify-content: flex-end; align-items: baseline; gap: 12px; margin: 11px 0 0; font-weight: 700; }
+  .total span { color: var(--paper-muted); font-size: .82rem; }
+  .total output { font-size: 1.28rem; font-variant-numeric: tabular-nums; }
+  .paper-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 22px; margin-top: 23px; padding-top: 13px; border-top: 1px solid var(--paper-line); }
+  .terms { display: grid; gap: 9px; font-size: .83rem; }
+  .terms p { margin: 3px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .paper-contact { grid-column: 2; display: grid; align-content: start; gap: 3px; text-align: right; font-size: .8rem; }
+  .paper-contact a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+  .paper-contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media screen and (max-width: 390px) {
+    .paper-bottom { grid-template-columns: 1fr; }
+    .paper-contact { grid-column: 1; text-align: left; }
+  }
   .template-link { display: inline-block; margin-top: 7px; color: var(--ink); font-size: .8rem; text-underline-offset: 3px; }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 12px 0; }
   .status { color: var(--muted); font-size: .8rem; margin: 7px 0 0; }
@@ -88,10 +100,13 @@
     main.wrap { display: block; width: 100%; margin: 0; padding: 0; }
     .paper { border: 0; padding: 0; }
     .paper-brand img { width: 52px; }
+    .paper-head { margin-bottom: 24px; }
+    .paper-title h2 { font-size: 30pt; }
+    .paper-bottom { margin-top: 28px; }
     .paper-head { break-after: avoid; }
     .total { break-inside: avoid; }
     .preview { position: static; }
-    tr,.terms > div,.paper-foot { break-inside: avoid; }
+    tr,.terms > div,.paper-contact { break-inside: avoid; }
   }
 </style>
 </head>
@@ -135,14 +150,14 @@
         <tbody id="paper-lines"></tbody>
       </table>
       <p class="total"><span>Total USD</span><output id="total" aria-live="polite">—</output></p>
-      <div class="terms" id="paper-terms" hidden>
-        <div id="paper-payment" hidden><h3>Forma de pago</h3><p id="paper-payment-text"></p></div>
-        <div id="paper-notes" hidden><h3>Observaciones</h3><p id="paper-notes-text"></p></div>
-      </div>
-      <div class="paper-foot">
-        <div><h3>Para confirmar tu cita</h3><p>Escríbenos y coordinamos la fecha del servicio.</p></div>
+      <div class="paper-bottom">
+        <div class="terms" id="paper-terms" hidden>
+          <div id="paper-payment" hidden><h3>Forma de pago</h3><p id="paper-payment-text"></p></div>
+          <div id="paper-notes" hidden><h3>Observaciones</h3><p id="paper-notes-text"></p></div>
+        </div>
         <div class="paper-contact">
-          <a href="https://wa.me/50764033388">WhatsApp +507 6403-3388</a>
+          <h3>Contacto</h3>
+          <a href="https://wa.me/50764033388">WhatsApp 6403-3388</a>
           <a href="mailto:dlclean507@gmail.com">dlclean507@gmail.com</a>
         </div>
       </div>
@@ -197,7 +212,7 @@ const formatDate = new Intl.DateTimeFormat('es-PA', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Panama',
 });
 const issueDate = formatDate.format(new Date());
-const businessEmail = 'dlclean507@gmail.com';
+const businessContact = 'WhatsApp 6403-3388 · dlclean507@gmail.com';
 const template = get('#save-template');
 if (location.protocol === 'https:' || location.protocol === 'http:') {
     template.href = new URL(location.pathname, location.origin).href;
@@ -293,8 +308,7 @@ function update() {
         ...(payment ? [`Forma de pago: ${payment}`] : []),
         ...(validity ? [`Válida hasta: ${validity}`] : []),
         ...(note ? ['', `Observaciones: ${note}`] : []),
-        '', 'Si te funciona, coordinamos la fecha por aquí.',
-        `DL Clean · ${businessEmail}`,
+        '', businessContact,
     ].join('\n');
 }
 
