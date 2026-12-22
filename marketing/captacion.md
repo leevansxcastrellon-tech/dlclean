@@ -13,7 +13,7 @@
 - [Enlace para Instagram](https://leevansxcastrellon-tech.github.io/dlclean/?utm_source=instagram&servicio=sofas#cotizar)
 - [Enlace para TikTok](https://leevansxcastrellon-tech.github.io/dlclean/?utm_source=tiktok#cotizar)
 - [Enlace para el Perfil de Empresa de Google](https://leevansxcastrellon-tech.github.io/dlclean/?utm_source=google#cotizar)
-- [Enlace para empresas y aliados](https://leevansxcastrellon-tech.github.io/dlclean/?utm_source=aliados&servicio=empresas#cotizar)
+- [Enlace para empresas y aliados](https://leevansxcastrellon-tech.github.io/dlclean/?utm_source=aliados#empresas)
 
 Los enlaces están preparados para la versión nueva. El origen se escribe en el borrador que llega por WhatsApp cuando el cliente envía el mensaje. Eso permite contar consultas por canal sin deducirlas de los clics.
 
