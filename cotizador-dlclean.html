@@ -24,6 +24,7 @@
   .editor,.paper { border: 1px solid var(--line); background: white; padding: clamp(12px,2vw,22px); border-radius: 10px; min-width: 0; }
   .meta,.item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .meta { margin-bottom: 17px; }
+  .conditions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .wide { grid-column: 1/-1; }
   label { display: block; font-weight: 650; font-size: .84rem; min-width: 0; }
   input,select,textarea { display: block; width: 100%; margin-top: 4px; border: 1px solid #a9adba; border-radius: 6px; min-height: 44px; padding: 8px; color: var(--ink); background: white; font-size: 1rem; }
@@ -49,7 +50,10 @@
   .paper-title { text-align: right; }
   .paper-head .hint { margin: 2px 0 0; }
   .date { white-space: nowrap; font-size: .77rem; color: var(--muted); }
-  .paper-meta { margin: 10px 0 0; font-size: .86rem; overflow-wrap: anywhere; }
+  .paper-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 9px; margin: 12px 0 0; padding: 9px 10px; background: #f6f6f1; font-size: .84rem; overflow-wrap: anywhere; }
+  .paper-meta div { min-width: 0; }
+  .paper-meta dt, .terms h3 { font-size: .76rem; font-weight: 750; }
+  .paper-meta dd { margin: 2px 0 0; }
   .paper th { background: #f2f3ed; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 12px; }
   th,td { padding: 8px 3px; border-bottom: 1px solid var(--line); text-align: right; font-size: .8rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
@@ -57,9 +61,14 @@
   th:nth-child(2) { width: 14%; }
   td:last-child,th:last-child { padding-right: 0; }
   .total { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding-block: 9px; border-bottom: 1px solid var(--ink); font-weight: 800; }
-  .notes { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .86rem; }
-  .notes p { margin: 5px 0 0; }
-  .paper-foot { color: var(--muted); font-size: .76rem; margin: 17px 0 0; padding-top: 9px; border-top: 1px solid var(--line); }
+  .terms { display: grid; gap: 10px; font-size: .85rem; }
+  .terms p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .paper-foot { display: grid; gap: 6px; color: var(--muted); font-size: .78rem; margin: 15px 0 0; padding-top: 11px; border-top: 1px solid var(--line); }
+  .paper-foot p { margin: 0; }
+  .paper-foot h3 { color: var(--ink); font-size: .79rem; }
+  .paper-contact { display: flex; flex-wrap: wrap; gap: 4px 13px; margin-top: 2px; }
+  .paper-contact a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .template-link { display: inline-block; margin-top: 7px; color: var(--ink); font-size: .8rem; text-underline-offset: 3px; }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 12px 0; }
   .status { color: var(--muted); font-size: .8rem; margin: 7px 0 0; }
   #manual-copy { margin-top: 9px; }
@@ -82,7 +91,7 @@
     .paper-head { break-after: avoid; }
     .total { break-inside: avoid; }
     .preview { position: static; }
-    tr,.notes { break-inside: avoid; }
+    tr,.terms > div,.paper-foot { break-inside: avoid; }
   }
 </style>
 </head>
@@ -99,7 +108,13 @@
     <h2>Servicios</h2>
     <div class="lines" id="lines"></div>
     <button type="button" id="add" class="button add">+ Agregar servicio</button>
-    <label>Observaciones <small>(opcional)</small><textarea id="observations" maxlength="600" rows="3" placeholder="Ej. Incluye ambos lados del colchón. Fecha por coordinar."></textarea></label>
+    <h2>Condiciones de la cotización</h2>
+    <div class="conditions">
+      <label>Forma de pago <small>(opcional)</small><input id="payment" list="payment-options" maxlength="120" placeholder="Ej. Transferencia"></label>
+      <datalist id="payment-options"><option value="Efectivo"><option value="Transferencia bancaria"><option value="Yappy"><option value="Por coordinar"></datalist>
+      <label>Válida hasta <small>(opcional)</small><input id="valid-until" type="date"></label>
+      <label class="wide">Observaciones <small>(opcional)</small><textarea id="observations" maxlength="600" rows="3" placeholder="Ej. Incluye ambos lados del colchón. Fecha por coordinar."></textarea></label>
+    </div>
   </form>
   <section class="preview" aria-labelledby="paper-title">
     <div class="paper">
@@ -110,14 +125,27 @@
         </div>
         <div class="paper-title"><h2 id="paper-title">Cotización</h2><time class="date" id="date"></time></div>
       </div>
-      <p class="paper-meta" id="paper-meta" hidden></p>
+      <dl class="paper-meta" id="paper-meta" hidden>
+        <div id="paper-client" hidden><dt>Cliente</dt><dd></dd></div>
+        <div id="paper-zone" hidden><dt>Zona del servicio</dt><dd></dd></div>
+        <div id="paper-validity" hidden><dt>Válida hasta</dt><dd></dd></div>
+      </dl>
       <table>
         <thead><tr><th scope="col">Servicio</th><th scope="col">Cant.</th><th scope="col">Unitario</th><th scope="col">Importe</th></tr></thead>
         <tbody id="paper-lines"></tbody>
       </table>
       <p class="total"><span>Total USD</span><output id="total" aria-live="polite">—</output></p>
-      <div class="notes" id="paper-notes" hidden><h3>Observaciones</h3><p id="paper-notes-text"></p></div>
-      <p class="paper-foot">DL Clean · WhatsApp +507 6403-3388</p>
+      <div class="terms" id="paper-terms" hidden>
+        <div id="paper-payment" hidden><h3>Forma de pago</h3><p id="paper-payment-text"></p></div>
+        <div id="paper-notes" hidden><h3>Observaciones</h3><p id="paper-notes-text"></p></div>
+      </div>
+      <div class="paper-foot">
+        <div><h3>Para confirmar tu cita</h3><p>Escríbenos y coordinamos la fecha del servicio.</p></div>
+        <div class="paper-contact">
+          <a href="https://wa.me/50764033388">WhatsApp +507 6403-3388</a>
+          <a href="mailto:dlclean507@gmail.com">dlclean507@gmail.com</a>
+        </div>
+      </div>
     </div>
     <div class="actions screen-only">
       <a class="button primary" id="share" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
@@ -125,6 +153,7 @@
       <button type="button" class="button" id="print">Imprimir / Guardar PDF</button>
     </div>
     <p class="status screen-only" id="status" role="status">Revisa los importes antes de compartir.</p>
+    <a class="template-link screen-only" href="https://leevansxcastrellon-tech.github.io/dlclean/cotizador-dlclean.html" download="Plantilla-DL-Clean.html" id="save-template">Descargar plantilla reutilizable (.html)</a>
     <label id="manual-copy" class="screen-only" hidden>Texto para copiar<textarea readonly rows="7" id="plain"></textarea></label>
   </section>
 </main>
@@ -164,9 +193,17 @@ const get = selector => document.querySelector(selector);
 const form = get('#editor');
 const items = get('#lines');
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-const issueDate = new Intl.DateTimeFormat('es-PA', {
+const formatDate = new Intl.DateTimeFormat('es-PA', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Panama',
-}).format(new Date());
+});
+const issueDate = formatDate.format(new Date());
+const businessEmail = 'dlclean507@gmail.com';
+const template = get('#save-template');
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+    template.href = new URL(location.pathname, location.origin).href;
+} else {
+    template.hidden = true;
+}
 get('#date').textContent = issueDate;
 
 function addItem(initial, focus = false) {
@@ -225,9 +262,22 @@ function update() {
     const customer = get('#customer').value.trim();
     const zone = get('#zone').value.trim();
     const meta = [customer && `Cliente: ${customer}`, zone && `Zona: ${zone}`].filter(Boolean);
-    get('#paper-meta').textContent = meta.join(' · ');
-    get('#paper-meta').hidden = meta.length === 0;
+    const validUntil = get('#valid-until').valueAsDate;
+    const validity = validUntil
+        ? formatDate.format(new Date(validUntil.getTime() + 12 * 60 * 60 * 1000)) : '';
+    for (const [selector, text] of [
+        ['#paper-client', customer], ['#paper-zone', zone], ['#paper-validity', validity],
+    ]) {
+        const field = get(selector);
+        field.querySelector('dd').textContent = text;
+        field.hidden = !text;
+    }
+    get('#paper-meta').hidden = !meta.length && !validity;
+    const payment = get('#payment').value.trim();
     const note = get('#observations').value.trim();
+    get('#paper-terms').hidden = !payment && !note;
+    get('#paper-payment').hidden = !payment;
+    get('#paper-payment-text').textContent = payment;
     get('#paper-notes').hidden = !note;
     get('#paper-notes-text').textContent = note;
     get('#manual-copy').hidden = true;
@@ -240,8 +290,11 @@ function update() {
         ...(meta.length ? ['', ...meta] : []),
         '', ...detail,
         '', `*Total: ${money.format(total / 100)} USD*`,
+        ...(payment ? [`Forma de pago: ${payment}`] : []),
+        ...(validity ? [`Válida hasta: ${validity}`] : []),
         ...(note ? ['', `Observaciones: ${note}`] : []),
         '', 'Si te funciona, coordinamos la fecha por aquí.',
+        `DL Clean · ${businessEmail}`,
     ].join('\n');
 }
 
