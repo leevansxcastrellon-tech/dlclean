@@ -20,6 +20,10 @@ GitHub Pages publica desde `main`. La dirección de producción es https://leeva
 
 La dirección del QR es `https://leevansxcastrellon-tech.github.io/dlclean/#dejar-resena`. El enlace abre el formulario. Las reseñas nuevas se guardan como pendientes y solo aparecen públicamente después de aprobarlas. Si la conexión está sin configurar o falla al abrir la sección, queda visible el enlace para enviar la opinión por WhatsApp.
 
+Con acceso al proyecto, abre [la tabla de reseñas de Supabase](https://supabase.com/dashboard/project/ehfebwvxvtadecmftlwt/editor/44321?schema=public). Cambia `estado` a `publicada` para mostrar una reseña o a `pendiente` para ocultarla. Para eliminarla, selecciona su fila y pulsa **Delete**.
+
+### Configuración y acceso al panel del sitio
+
 1. En el SQL Editor del proyecto de Supabase, ejecuta `supabase/resenas.sql`.
 2. Crea el usuario moderador desde **Authentication → Users**. En el SQL Editor, registra su UID como moderador. Sustituye el correo por el de la cuenta creada.
 

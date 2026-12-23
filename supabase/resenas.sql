@@ -6,6 +6,7 @@ revoke all on schema dlclean_private from public, anon, authenticated;
 create table if not exists dlclean_private.moderadores_resenas (
     user_id uuid primary key references auth.users(id) on delete cascade
 );
+alter table dlclean_private.moderadores_resenas enable row level security;
 
 create table if not exists public.resenas_dlclean (
     id uuid primary key default gen_random_uuid(),
