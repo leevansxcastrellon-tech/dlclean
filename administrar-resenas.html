@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administrar reseñas | DL Clean</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="administrar-resenas.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html#resenas"><img src="img/marca.webp" width="44" height="44" alt="">DL Clean</a>
+    </div>
+  </header>
+  <main class="wrap section review-admin">
+    <h1>Administrar reseñas</h1>
+    <p id="admin-estado" class="review-note" role="status" hidden></p>
+    <form id="admin-login" class="quote-card" hidden>
+      <label for="admin-correo">Correo</label>
+      <input id="admin-correo" name="email" type="email" autocomplete="username" required>
+      <label for="admin-clave">Contraseña</label>
+      <input id="admin-clave" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="button primary">Entrar</button>
+    </form>
+    <section id="admin-panel" aria-label="Moderación de reseñas" hidden>
+      <div class="review-admin-toolbar">
+        <label for="admin-filtro">Ver reseñas
+          <select id="admin-filtro">
+            <option value="pendiente">Pendientes</option>
+            <option value="publicada">Publicadas</option>
+          </select>
+        </label>
+        <button id="admin-salir" type="button" class="button review-secondary">Cerrar sesión</button>
+      </div>
+      <div id="admin-lista" class="review-list"></div>
+      <button id="admin-mas" type="button" class="button review-secondary" hidden>Mostrar más</button>
+    </section>
+  </main>
+</body>
+</html>

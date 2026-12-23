@@ -21,6 +21,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://leevansxcastrellon-tech.github.io/dlclean/#negocio","name":"DL Clean","url":"https://leevansxcastrellon-tech.github.io/dlclean/","description":"Lavado de sofás, colchones, sillas, alfombras y autos en Ciudad de Panamá, Panamá Oeste y Arraiján. Consulta precios y cotiza por WhatsApp.","telephone":"+50764033388","image":"https://leevansxcastrellon-tech.github.io/dlclean/img/casos/sillon-vista.webp","logo":"https://leevansxcastrellon-tech.github.io/dlclean/img/marca.webp","areaServed":["Ciudad de Panamá","Panamá Oeste","Arraiján"],"openingHours":"Mo-Su 09:00-18:00","sameAs":["https://www.instagram.com/dlcleanpty/","https://www.tiktok.com/@dlclean.pty"]}</script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script type="module" src="resenas.js"></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -28,7 +29,7 @@
     <div class="wrap header-row">
       <a class="brand" href="#inicio" aria-label="DL Clean, inicio"><img src="img/marca.webp" width="44" height="44" alt=""><span>DL Clean</span></a>
       <nav aria-label="Principal">
-        <a href="#servicios">Servicios</a><a href="#galeria">Resultados</a><a href="#empresas">Empresas</a>
+        <a href="#servicios">Servicios</a><a href="#galeria">Resultados</a><a href="#resenas">Reseñas</a><a href="#empresas">Empresas</a>
       </nav>
       <a class="button header-action" href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Vi%20su%20web%20y%20quiero%20cotizar%20una%20limpieza."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4ZM8 11h8m-8 3h5"/></svg> WhatsApp</a>
     </div>
@@ -194,6 +195,34 @@
         </div>
       </div>
     </section>
+    <section class="section wrap" id="resenas" aria-labelledby="resenas-title">
+      <div class="review-grid">
+        <div>
+          <h2 id="resenas-title">Reseñas de clientes</h2>
+          <p id="resenas-estado" class="review-note" role="status" hidden></p>
+          <div id="resenas-lista" class="review-list"></div>
+        </div>
+        <div class="quote-card" id="dejar-resena">
+          <h3>Deja tu reseña</h3>
+          <p id="resenas-alternativa">¿Ya limpiamos tu tapicería? <a class="text-link" href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Ya%20utilic%C3%A9%20su%20servicio%20y%20quiero%20dejar%20mi%20opini%C3%B3n.">Cuéntanos cómo te fue por WhatsApp</a>.</p>
+          <form id="resenas-form" hidden>
+            <label for="resena-nombre">Nombre o iniciales</label>
+            <input id="resena-nombre" name="nombre" autocomplete="given-name" required minlength="2" maxlength="60">
+            <label for="resena-nota">Calificación</label>
+            <select id="resena-nota" name="calificacion" required>
+              <option value="">Elige de 1 a 5 estrellas</option>
+              <option value="5">5 estrellas</option><option value="4">4 estrellas</option><option value="3">3 estrellas</option><option value="2">2 estrellas</option><option value="1">1 estrella</option>
+            </select>
+            <label for="resena-comentario">¿Cómo te fue con el servicio?</label>
+            <textarea id="resena-comentario" name="comentario" rows="4" required minlength="10" maxlength="650" aria-describedby="resena-aviso"></textarea>
+            <div hidden><label for="resena-sitio">Sitio web</label><input id="resena-sitio" name="sitio" tabindex="-1" autocomplete="off"></div>
+            <small id="resena-aviso">Tu nombre, calificación y reseña podrán aparecer en el sitio después de revisarlos. Evita incluir teléfonos o direcciones.</small>
+            <button type="submit" class="button primary">Enviar reseña</button>
+            <p id="resena-respuesta" class="review-note" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
     <section class="section wrap faq" id="preguntas">
       <h2>Preguntas frecuentes</h2>
       <div>
@@ -207,7 +236,7 @@
   <footer id="contacto">
     <div class="wrap footer-grid">
       <div><a class="brand" href="#inicio"><img src="img/marca.webp" width="44" height="44" alt=""><span>DL Clean</span></a><p>Limpieza de tapicería a domicilio en Panamá.</p></div>
-      <div><h2>Contacto</h2><a href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Vi%20su%20web%20y%20quiero%20cotizar%20una%20limpieza.">WhatsApp +507 6403-3388</a><a href="tel:+50764033388">Llamar a DL Clean</a><a href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Ya%20utilic%C3%A9%20su%20servicio%20y%20quiero%20dejar%20mi%20opini%C3%B3n.">Dejar una opinión</a></div>
+      <div><h2>Contacto</h2><a href="https://wa.me/50764033388?text=Hola%2C%20DL%20Clean.%20Vi%20su%20web%20y%20quiero%20cotizar%20una%20limpieza.">WhatsApp +507 6403-3388</a><a href="tel:+50764033388">Llamar a DL Clean</a><a href="#dejar-resena">Dejar una reseña</a></div>
       <div><h2>Más trabajos</h2><a href="https://www.instagram.com/dlcleanpty/">Instagram</a><a href="https://www.tiktok.com/@dlclean.pty">TikTok</a></div>
     </div>
   </footer>

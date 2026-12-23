@@ -119,12 +119,30 @@ footer h2 { font-size: 1rem; margin-bottom: 12px; letter-spacing: 0; }
 footer a:not(.brand) { display: block; padding-block: 4px; text-decoration: none; }
 footer p { color: #d4d6e6; margin: 10px 0 0; }
 .mobile-chat { display: none; }
+.review-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 6vw, 72px); align-items: start; }
+.review-list { display: grid; gap: 12px; margin-top: 20px; }
+.review-card { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.review-card p { margin: 8px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.review-stars { display: block; color: #745000; letter-spacing: .12em; }
+.review-note { color: var(--muted); margin: 10px 0 0; }
+#resenas-form input { margin-bottom: 15px; }
+#resenas-alternativa { margin-bottom: 0; }
+.review-admin { max-width: 760px; }
+.review-admin h1 { font-size: clamp(2.25rem, 6vw, 3.6rem); }
+.review-admin h2 { font-size: 1.65rem; }
+.review-admin-toolbar { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; }
+.review-admin-toolbar label { margin: 0; }
+.review-admin-toolbar select { margin: 4px 0 0; }
+.review-secondary { background: white; color: var(--ink); border-color: #999aaf; }
+.review-card .actions { margin-top: 12px; }
+#resenas-form button:disabled, .review-admin button:disabled { opacity: .62; cursor: default; }
 @media (max-width: 1000px) {
   .wrap { width: calc(100% - 48px); }
   .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 760px) {
-  .hero-grid, .quote-grid, .faq { grid-template-columns: 1fr; }
+  .hero-grid, .quote-grid, .faq, .review-grid { grid-template-columns: 1fr; }
+  .review-grid > :first-child { order: 1; }
   .hero-media img { aspect-ratio: 3 / 4; }
   .coverage-row, .section-title, .business { align-items: start; flex-direction: column; }
   .coverage-row span:first-child { align-items: start; }
