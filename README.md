@@ -1,6 +1,6 @@
 # DL Clean
 
-Sitio estático de DL Clean, servicio de limpieza de tapicería a domicilio en Panamá. El catálogo, los resultados y los datos de contacto viven en `index.html`. La cotización abre un borrador en WhatsApp y la persona decide cuándo enviarlo. Las reseñas, cuando se habilitan, se guardan en Supabase.
+Sitio estático de DL Clean, servicio de limpieza de tapicería a domicilio en Panamá. El catálogo, los resultados y los datos de contacto viven en `index.html`. El cotizador suma las piezas con tarifa, calcula rangos y marca aquellas que requieren fotos. La solicitud abre un borrador en WhatsApp y la persona decide cuándo enviarlo. Las reseñas, cuando se habilitan, se guardan en Supabase.
 
 ## Vista local
 
@@ -10,7 +10,7 @@ Desde la raíz del repositorio:
 python -m http.server 8000
 ```
 
-Abre http://localhost:8000/. Revisa el catálogo, las fotos y la cotización. Los enlaces por servicio preseleccionan el formulario. Con JavaScript deshabilitado queda disponible el contacto directo.
+Abre http://localhost:8000/. Revisa el catálogo, las fotos y la cotización. Los enlaces de campaña con `?servicio=` abren la categoría indicada. Con JavaScript deshabilitado quedan disponibles las tarifas y el contacto directo.
 
 ## Publicación
 
